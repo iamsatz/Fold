@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.fold.notify.urgent</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/apple/Documents/Claude Apps/Concepts/Fold/scripts/notify-next-task.sh</string>
+    <string>--urgent-only</string>
+  </array>
+  <key>StartInterval</key>
+  <integer>21600</integer>
+  <key>StandardOutPath</key>
+  <string>/Users/apple/Library/Logs/fold-notify-urgent.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/apple/Library/Logs/fold-notify-urgent.err.log</string>
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>

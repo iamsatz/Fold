@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fold — Learn</title>
+  <style>
+    :root {
+      --bg: #faf9f7;
+      --card: #fff;
+      --text: #1a1a1a;
+      --muted: #666;
+      --accent: #2563eb;
+      --green: #059669;
+      --red: #dc2626;
+      --radius: 12px;
+      --font: system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 80px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
+    .sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 24px; }
+    nav {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px;
+    }
+    nav button {
+      padding: 10px 16px; border: 1px solid #ddd; background: var(--card);
+      border-radius: 999px; cursor: pointer; font-size: 0.9rem;
+    }
+    nav button.active { background: var(--text); color: #fff; border-color: var(--text); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card); border-radius: var(--radius);
+      padding: 20px; margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    }
+    .card h2 { font-size: 1.1rem; margin-bottom: 12px; }
+    .card p, .card li { font-size: 1rem; color: #333; }
+    .card ul { padding-left: 20px; margin-top: 8px; }
+    .tip {
+      background: #eff6ff; border-left: 4px solid var(--accent);
+      padding: 12px 16px; border-radius: 0 var(--radius) var(--radius) 0;
+      margin: 16px 0; font-size: 0.95rem;
+    }
+    .habit { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #eee; }
+    .habit:last-child { border: none; }
+    .habit strong { display: block; font-size: 1.05rem; margin-bottom: 6px; }
+    .habit span { color: var(--muted); font-size: 0.9rem; }
+    textarea {
+      width: 100%; min-height: 140px; padding: 14px; font-size: 1rem;
+      border: 1px solid #ddd; border-radius: var(--radius); font-family: inherit;
+      resize: vertical;
+    }
+    .btn {
+      display: inline-block; margin-top: 12px; padding: 12px 20px;
+      background: var(--accent); color: #fff; border: none; border-radius: var(--radius);
+      font-size: 1rem; cursor: pointer;
+    }
+    .btn.secondary { background: #eee; color: var(--text); margin-left: 8px; }
+    .quiz-q { margin-bottom: 24px; }
+    .quiz-q p { font-weight: 600; margin-bottom: 10px; }
+    .option {
+      display: block; width: 100%; text-align: left; padding: 12px 14px;
+      margin-bottom: 8px; border: 1px solid #ddd; background: var(--card);
+      border-radius: 8px; cursor: pointer; font-size: 0.95rem;
+    }
+    .option:hover { border-color: var(--accent); }
+    .option.correct { border-color: var(--green); background: #ecfdf5; }
+    .option.wrong { border-color: var(--red); background: #fef2f2; }
+    .score-box {
+      text-align: center; padding: 24px; font-size: 1.2rem; font-weight: 600;
+    }
+    .progress { font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+    .saved { color: var(--green); font-size: 0.85rem; margin-top: 8px; }
+  </style>
+</head>
+<body>
+
+  <h1>Fold Learn</h1>
+  <p class="sub">Read → Write → Quiz. Take your time.</p>
+
+  <nav>
+    <button type="button" class="tab active" data-tab="start">Start</button>
+    <button type="button" class="tab" data-tab="lesson">Lesson</button>
+    <button type="button" class="tab" data-tab="teachback">Teach-back</button>
+    <button type="button" class="tab" data-tab="quiz">Quiz</button>
+  </nav>
+
+  <!-- START -->
+  <section id="start" class="panel active">
+    <div class="card">
+      <h2>What is teach-back?</h2>
+      <p><strong>Simple:</strong> You explain the idea back — like teaching a friend.</p>
+      <p style="margin-top:12px">If you can say it in your own words, you learned it. If you can't, we read again.</p>
+      <div class="tip">
+        <strong>Your turn later:</strong> 3–5 sentences. No perfect English needed. Meaning matters more than grammar.
+      </div>
+    </div>
+    <div class="card">
+      <h2>How this page works</h2>
+      <ol style="padding-left:20px">
+        <li><strong>Lesson</strong> — read the 6 habits (simple language)</li>
+        <li><strong>Teach-back</strong> — write your answer, save, copy to coach chat</li>
+        <li><strong>Quiz</strong> — 5 questions, instant score</li>
+      </ol>
+      <p class="progress">Then paste your teach-back + quiz score in Cursor chat.</p>
+    </div>
+  </section>
+
+  <!-- LESSON -->
+  <section id="lesson" class="panel">
+    <div class="card">
+      <h2>6 habits before you build with AI</h2>
+      <p style="color:var(--muted);margin-bottom:20px">You're in Stage 1. No app coding yet.</p>
+
+      <div class="habit">
+        <strong>1. Maturity ladder</strong>
+        <p>Start simple (folders only). Add git and deploy only when you must — not on day one.</p>
+        <span>You are here: Stage 1 (local files)</span>
+      </div>
+      <div class="habit">
+        <strong>2. One chat = one task</strong>
+        <p>Name each Cursor chat: "Study Tool - interview notes". New task = new chat.</p>
+      </div>
+      <div class="habit">
+        <strong>3. Plan before code</strong>
+        <p>Write what the screen does before AI builds it. Stops random login screens and feature creep.</p>
+      </div>
+      <div class="habit">
+        <strong>4. Interaction contract</strong>
+        <p>Before coding: what happens when empty? offline? error? loading? AI can't guess these.</p>
+      </div>
+      <div class="habit">
+        <strong>5. Three project files</strong>
+        <p>CLAUDE.md (brain), BACKLOG (tasks), memory (lessons learned). So every chat starts smart.</p>
+      </div>
+      <div class="habit">
+        <strong>6. Don't copy docs by hand</strong>
+        <p>Let AI generate from source. You decide — don't maintain duplicate tables.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEACH-BACK -->
+  <section id="teachback" class="panel">
+    <div class="card">
+      <h2>Your teach-back</h2>
+      <p>Answer in 3–5 sentences:</p>
+      <ul style="margin:12px 0 16px 20px">
+        <li>Which stage am I in?</li>
+        <li>What would make me move to the next stage?</li>
+        <li>Why shouldn't I build the full app in Cursor today?</li>
+      </ul>
+      <textarea id="teachback-text" placeholder="Write here in simple English. Example: I am in Stage 1. I only have folders and plans. I should talk to students first before coding because we don't know if the pain is real yet..."></textarea>
+      <button type="button" class="btn" id="save-teachback">Save my answer</button>
+      <button type="button" class="btn secondary" id="copy-teachback">Copy for coach</button>
+      <p class="saved" id="save-msg"></p>
+    </div>
+    <div class="card">
+      <h2>Example (don't copy — write yours)</h2>
+      <p style="color:var(--muted);font-size:0.95rem">I'm in Stage 1 — folders and plans only. I move up when my research is too valuable to lose or I need to test code. I shouldn't build the app today because Phase 1 interviews aren't done — I might build the wrong thing.</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="panel">
+    <div class="card" id="quiz-area">
+      <h2>Quiz — 5 questions</h2>
+      <p style="color:var(--muted);margin-bottom:20px">Need 4/5 (80%) to pass. Tap an answer.</p>
+      <div id="questions"></div>
+      <div id="quiz-result" class="score-box" style="display:none"></div>
+    </div>
+  </section>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+    tabs.forEach(t => t.addEventListener('click', () => {
+      tabs.forEach(x => x.classList.remove('active'));
+      panels.forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      document.getElementById(t.dataset.tab).classList.add('active');
+    }));
+
+    const KEY = 'fold-teachback-v1';
+    const ta = document.getElementById('teachback-text');
+    if (localStorage.getItem(KEY)) ta.value = localStorage.getItem(KEY);
+
+    document.getElementById('save-teachback').onclick = () => {
+      localStorage.setItem(KEY, ta.value);
+      document.getElementById('save-msg').textContent = 'Saved on this browser ✓';
+    };
+    document.getElementById('copy-teachback').onclick = () => {
+      navigator.clipboard.writeText(ta.value || '');
+      document.getElementById('save-msg').textContent = 'Copied — paste in Cursor chat';
+    };
+
+    const quiz = [
+      { q: 'A friend says "start coding today!" You are in Phase 0. Best reply?',
+        opts: ['Yes, AI can build fast', 'No — I need student research first (Stage 1)', 'Yes, but only the logo'],
+        a: 1 },
+      { q: 'Before building a scan screen, you should decide:',
+        opts: ['Font color only', 'Empty, error, and offline states', 'App store name'],
+        a: 1 },
+      { q: 'plans/ vs memory/ — what is the difference?',
+        opts: ['Same thing', 'Plans = what to build now; memory = lessons learned', 'Memory is for photos'],
+        a: 1 },
+      { q: 'Bad chat name:',
+        opts: ['Study Tool - interview synthesis', 'Study Tool - build everything', 'Study Tool - quiz review'],
+        a: 1 },
+      { q: 'AI adds "Sign in with Google" but PRD says local-only. What failed?',
+        opts: ['Spec-first habit — no plan before code', 'Wrong font', 'Too many folders'],
+        a: 0 }
+    ];
+
+    let score = 0, answered = 0;
+    const container = document.getElementById('questions');
+
+    quiz.forEach((item, qi) => {
+      const div = document.createElement('div');
+      div.className = 'quiz-q';
+      div.innerHTML = '<p>Q' + (qi+1) + '. ' + item.q + '</p>';
+      item.opts.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          if (div.dataset.done) return;
+          div.dataset.done = '1';
+          answered++;
+          if (oi === item.a) { btn.classList.add('correct'); score++; }
+          else {
+            btn.classList.add('wrong');
+            div.querySelectorAll('.option')[item.a].classList.add('correct');
+          }
+          if (answered === quiz.length) showResult();
+        };
+        div.appendChild(btn);
+      });
+      container.appendChild(div);
+    });
+
+    function showResult() {
+      const pct = Math.round(score / quiz.length * 100);
+      const pass = score >= 4;
+      const el = document.getElementById('quiz-result');
+      el.style.display = 'block';
+      el.innerHTML = (pass ? '✓ Pass — ' : '✗ Redo — ') + score + '/5 (' + pct + '%)<br><span style="font-size:0.9rem;font-weight:400">Copy this score to your coach chat</span>';
+      el.style.color = pass ? 'var(--green)' : 'var(--red)';
+    }
+  </script>
+</body>
+</html>
